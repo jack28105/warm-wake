@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#120d0b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="暖醒" />
+  <title>暖醒 WarmWake · 冬日早起伴侣</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top ambient glow -->
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <!-- Main scrollable viewport -->
+    <main class="main-content" id="main-content">
+      <!-- ================= TAB 1: HOME (暖炉主页) ================= -->
+      <section class="tab-panel active" id="panel-home" data-tab="home">
+        <header class="top-bar">
+          <div>
+            <p class="greeting-sub" id="home-date-label">冬日早起计划</p>
+            <h1 class="greeting-title" id="home-greeting">晚安，早点睡</h1>
+          </div>
+          <button class="pill-btn" id="btn-quick-demo" title="立刻体验完整叫醒破冰流程">
+            <span class="dot-live"></span> 10秒体验
+          </button>
+        </header>
+
+        <!-- Hearth Hero Card -->
+        <div class="card hearth-card">
+          <div class="hearth-visual" id="hearth-visual">
+            <div class="hearth-halo"></div>
+            <svg class="flame-svg" viewBox="0 0 180 180" aria-hidden="true">
+              <defs>
+                <linearGradient id="flameGradOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe08a" />
+                  <stop offset="55%" stop-color="#ff8a3d" />
+                  <stop offset="100%" stop-color="#d94222" />
+                </linearGradient>
+                <linearGradient id="flameGradInner" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#fff9e2" />
+                  <stop offset="100%" stop-color="#ffbd59" />
+                </linearGradient>
+              </defs>
+              <g class="flame-group">
+                <path class="flame-outer" d="M90 22 C110 56 138 78 138 118 C138 148 116 168 90 168 C64 168 42 148 42 118 C42 92 58 72 68 58 C68 74 78 82 84 78 C80 56 84 36 90 22 Z" fill="url(#flameGradOuter)" />
+                <path class="flame-inner" d="M90 74 C104 94 116 108 116 128 C116 146 104 158 90 158 C76 158 64 146 64 128 C64 112 74 96 90 74 Z" fill="url(#flameGradInner)" />
+              </g>
+              <g class="embers">
+                <circle class="ember e1" cx="70" cy="70" r="2.6" fill="#ffd27d" />
+                <circle class="ember e2" cx="112" cy="60" r="2.1" fill="#ff9e52" />
+                <circle class="ember e3" cx="92" cy="40" r="1.8" fill="#ffe7a8" />
+              </g>
+            </svg>
+            <div class="hearth-logs" aria-hidden="true"></div>
+          </div>
+          <div class="hearth-info">
+            <div class="streak-badge" id="hearth-tier-badge">星火微光 · Lv.1</div>
+            <div class="streak-count">
+              <span class="streak-num" id="home-streak-num">0</span>
+              <span class="streak-unit">天早起连胜</span>
+            </div>
+            <p class="hearth-status" id="home-today-status">今天还没打卡，明早一起点燃暖阳吧</p>
+          </div>
+        </div>
+
+        <!-- Weather & Dressing Card -->
+        <div class="card weather-card" id="weather-card">
+          <div class="weather-top">
+            <div class="weather-main">
+              <span class="weather-icon" id="weather-icon">❄️</span>
+              <div>
+                <div class="weather-temp-row">
+                  <span class="weather-temp" id="weather-temp">--°</span>
+                  <span class="weather-feels" id="weather-feels">体感 --°</span>
+                </div>
+                <div class="weather-meta">
+                  <span id="weather-city">定位中...</span>
+                  <span>·</span>
+                  <span id="weather-desc">加载天气</span>
+                </div>
+              </div>
+            </div>
+            <button class="icon-btn" id="btn-refresh-weather" aria-label="刷新天气" title="刷新天气">↻</button>
+          </div>
+          <div class="weather-tip" id="weather-tip">
+            正在获取今日冬日气温与穿衣建议...
+          </div>
+        </div>
+
+        <!-- Sleep Guard & Tomorrow Contract Card -->
+        <div class="card sleep-card">
+          <div class="card-header">
+            <h2>今晚防熬夜 & 明早契约</h2>
+            <span class="sleep-pill" id="sleep-status-pill">计算中</span>
+          </div>
+
+          <div class="time-grid">
+            <label class="time-box">
+              <span class="time-label">目标起床</span>
+              <input type="time" id="input-wake-time" value="07:30" />
+            </label>
+            <label class="time-box">
+              <span class="time-label">最晚入睡</span>
+              <input type="time" id="input-bed-time" value="23:30" />
+            </label>
+          </div>
+
+          <div class="sleep-math-box" id="sleep-math-box">
+            <div class="sleep-math-main" id="sleep-math-main">现在入睡可睡 -- 小时 -- 分钟</div>
+            <div class="sleep-math-sub" id="sleep-math-sub">建议在浅睡周期末醒来，起床更不痛苦</div>
+          </div>
+
+          <div class="ritual-picker">
+            <div class="ritual-label">选一件明早离开被窝的「第一件暖事」：</div>
+            <div class="ritual-chips" id="home-ritual-chips"></div>
+          </div>
+
+          <div class="action-stack">
+            <button class="btn btn-primary btn-lg" id="btn-start-bedside">
+              <span>🌙 晚安添柴 · 进入床头日出模式</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="btn-start-wake-now">
+              <span>☀️ 我刚醒 · 立刻开启早起破冰（防刷手机）</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: JOURNAL & STATS (战绩与晨间相册) ================= -->
+      <section class="tab-panel" id="panel-journal" data-tab="journal">
+        <header class="top-bar">
+          <div>
+            <p class="greeting-sub">冬日温暖记录</p>
+            <h1 class="greeting-title">早起战绩与相册</h1>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-val" id="stat-streak">0</span>
+            <span class="stat-lbl">当前连胜(天)</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="stat-total">0</span>
+            <span class="stat-lbl">累计早起(次)</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="stat-avg-sec">--</span>
+            <span class="stat-lbl">平均离床耗时</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="stat-early-bed">0</span>
+            <span class="stat-lbl">按时添柴早睡</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>近 14 天冬日打卡热力图</h2>
+            <span class="muted-text" id="heatmap-summary">继续保持</span>
+          </div>
+          <div class="heatmap-grid" id="heatmap-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>晨间离床留念相册</h2>
+            <span class="muted-text" id="gallery-count">0 张照片</span>
+          </div>
+          <div class="gallery-grid" id="gallery-grid">
+            <div class="empty-state">
+              <div class="empty-icon">📸</div>
+              <p>完成一次早起离床拍照打卡后，你的冬日清晨拍立得会收藏在这里。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: SETTINGS & AUTOMATION (联动与设置) ================= -->
+      <section class="tab-panel" id="panel-settings" data-tab="settings">
+        <header class="top-bar">
+          <div>
+            <p class="greeting-sub">个性化配置</p>
+            <h1 class="greeting-title">联动与叫醒设置</h1>
+          </div>
+        </header>
+
+        <!-- Phone Automation Guide -->
+        <div class="card highlight-card">
+          <div class="card-header">
+            <h2>⚡ 手机闹钟自动截胡刷手机（强烈推荐）</h2>
+          </div>
+          <p class="guide-desc">
+            用手机自带闹钟确保 100% 准时响铃，设置「闹钟停止时自动打开下方链接」，闹钟一关立刻弹出暖醒，直接打断窝在被子里刷手机的冲动！
+          </p>
+          <div class="deeplink-box">
+            <code id="wake-deeplink-text">./index.html?mode=wake</code>
+            <button class="btn btn-sm btn-primary" id="btn-copy-deeplink">复制链接</button>
+          </div>
+          <details class="guide-accordion">
+            <summary>查看 iPhone 快捷指令 / Android 自动化配置步骤</summary>
+            <ol class="guide-steps">
+              <li><strong>iPhone 快捷指令：</strong>打开「快捷指令」→ 底部「自动化」→ 右上角「+」→ 选择「闹钟」→ 选「已停止」+「立即运行」。</li>
+              <li>点击「新建空白自动化」→ 添加操作「打开 URL」→ 粘贴上方复制的早起破冰链接。</li>
+              <li><strong>添加到主屏幕：</strong>Safari 打开本页面 → 底部分享按钮 →「添加到主屏幕」，即可像原生 App 一样全屏运行。</li>
+              <li><strong>Android 手机：</strong>可在「模式与日常程序 / 小米智能助理 / MacroDroid」中设置“闹钟关闭后打开网页 URL”。</li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- Wake-up Experience Settings -->
+        <div class="card">
+          <div class="card-header">
+            <h2>叫醒风格与声音</h2>
+          </div>
+
+          <div class="setting-row">
+            <label for="select-city">天气城市</label>
+            <select id="select-city"></select>
+          </div>
+
+          <div class="setting-row">
+            <label for="select-persona">语音播报风格</label>
+            <select id="select-persona">
+              <option value="warm">温柔暖心（鼓励为主）</option>
+              <option value="savage">幽默毒舌（专治赖床）</option>
+              <option value="crisp">干脆利落（高效播报）</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="select-sound">日出铃声</label>
+            <div class="inline-control">
+              <select id="select-sound">
+                <option value="chime">晨光风铃</option>
+                <option value="chord">温暖和弦</option>
+                <option value="pulse">活力节拍</option>
+              </select>
+              <button class="btn btn-sm btn-secondary" id="btn-test-sound">试听</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label for="select-warmup-sec">被窝热身时长</label>
+            <select id="select-warmup-sec">
+              <option value="60">60 秒（标准 4 步热身）</option>
+              <option value="40">40 秒（快捷热身）</option>
+              <option value="20">20 秒（极速演示）</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label for="toggle-voice">开启语音播报天气</label>
+            <label class="switch">
+              <input type="checkbox" id="toggle-voice" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <label for="toggle-quiz">开启清醒小问答（2题）</label>
+            <label class="switch">
+              <input type="checkbox" id="toggle-quiz" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <label for="toggle-photo">开启离床拍照留念</label>
+            <label class="switch">
+              <input type="checkbox" id="toggle-photo" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-actions">
+            <button class="btn btn-secondary btn-sm" id="btn-test-voice">🔊 试听今日晨间语音</button>
+            <button class="btn btn-danger-ghost btn-sm" id="btn-reset-data">清空本地记录</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-target="home">
+        <span class="nav-icon">🔥</span>
+        <span class="nav-label">暖炉</span>
+      </button>
+      <button class="nav-item" data-target="journal">
+        <span class="nav-icon">📸</span>
+        <span class="nav-label">相册战绩</span>
+      </button>
+      <button class="nav-item" data-target="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">联动设置</span>
+      </button>
+    </nav>
+
+    <!-- ================= OVERLAY 1: NIGHT BEDSIDE MODE (床头暗光模式) ================= -->
+    <div class="overlay hidden" id="overlay-bedside" role="dialog" aria-modal="true">
+      <div class="bedside-wrap">
+        <div class="bedside-top">
+          <span class="bedside-pill" id="bedside-wakelock-status">🌙 床头暗光护眼模式</span>
+          <button class="btn btn-sm btn-ghost" id="btn-exit-bedside">退出</button>
+        </div>
+
+        <div class="bedside-center">
+          <div class="bedside-clock" id="bedside-clock">23:30</div>
+          <div class="bedside-alarm-info">
+            明早 <strong id="bedside-target-time">07:30</strong> 日出唤醒 · 约剩 <span id="bedside-remaining">--</span>
+          </div>
+          <div class="bedside-ritual-preview">
+            明早第一件暖事：<span id="bedside-ritual-text">喝一杯温水</span>
+          </div>
+          <div class="bedside-ember-dot" aria-hidden="true"></div>
+        </div>
+
+        <div class="bedside-footer">
+          <p class="bedside-tip">请插上电源并把手机放在伸手够不到的桌面上，安心睡觉吧。</p>
+          <div class="bedside-controls">
+            <button class="btn btn-secondary" id="btn-toggle-fireplace">🔥 开启壁炉白噪音</button>
+            <button class="btn btn-ghost" id="btn-bedside-test-5s">⏱ 5秒后模拟日出响铃</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= OVERLAY 2: WAKE-UP SPRINT (早起破冰全屏冲刺) ================= -->
+    <div class="overlay hidden" id="overlay-wake" role="dialog" aria-modal="true">
+      <div class="sunrise-backdrop" id="sunrise-backdrop"></div>
+      <div class="wake-shell">
+        <!-- Persistent anti-scroll sprint HUD -->
+        <header class="wake-hud">
+          <div class="wake-step-dots" id="wake-step-dots">
+            <span class="step-dot active" data-step="0">日出</span>
+            <span class="step-dot" data-step="1">热身</span>
+            <span class="step-dot" data-step="2">问答</span>
+            <span class="step-dot" data-step="3">拍照</span>
+          </div>
+          <div class="wake-timer-badge">
+            <span>防刷手机冲刺</span>
+            <strong id="wake-elapsed-timer">00:00</strong>
+          </div>
+        </header>
+
+        <!-- STAGE 0: Sunrise Alarm Ringing -->
+        <section class="wake-stage active" id="wake-stage-0">
+          <div class="sunrise-orb"></div>
+          <p class="stage-kicker">冬日晨光正在点亮</p>
+          <div class="wake-big-clock" id="wake-big-clock">07:30</div>
+          <p class="wake-sub-weather" id="wake-stage0-weather">室外寒意正浓，但先不用急着掀被子</p>
+          <div class="wake-stage0-actions">
+            <button class="btn btn-sunrise btn-xl" id="btn-wake-begin">
+              ☀️ 我醒了 · 开始 60 秒被窝热身
+            </button>
+            <button class="btn btn-ghost btn-sm" id="btn-wake-cancel">稍后再试（退出）</button>
+          </div>
+        </section>
+
+        <!-- STAGE 1: 60s In-Bed Warm-up + AI Voice Weather Briefing -->
+        <section class="wake-stage" id="wake-stage-1">
+          <div class="stage-header-block">
+            <span class="stage-badge">第 1 步 · 被窝升温</span>
+            <h2>先在被窝里把体温唤醒</h2>
+          </div>
+
+          <!-- Voice Briefing Card -->
+          <div class="voice-card">
+            <div class="voice-head">
+              <span class="voice-wave" id="voice-wave"><i></i><i></i><i></i></span>
+              <span id="voice-status-label">晨间天气语音播报中...</span>
+              <button class="btn btn-xs btn-secondary" id="btn-replay-voice">重播</button>
+            </div>
+            <p class="voice-transcript" id="voice-transcript"></p>
+          </div>
+
+          <!-- Circular Warm-up Progress -->
+          <div class="warmup-ring-wrap">
+            <svg class="warmup-ring" viewBox="0 0 180 180">
+              <circle class="ring-track" cx="90" cy="90" r="78" />
+              <circle class="ring-progress" id="warmup-ring-progress" cx="90" cy="90" r="78" />
+            </svg>
+            <div class="warmup-center">
+              <div class="warmup-emoji" id="warmup-emoji">🦶</div>
+              <div class="warmup-countdown" id="warmup-countdown">60s</div>
+            </div>
+          </div>
+
+          <div class="warmup-instruction">
+            <h3 id="warmup-step-title">动作 1/4：脚趾握拳舒展</h3>
+            <p id="warmup-step-desc">在被窝里用力蜷缩脚趾 3 秒再张开，加速末梢循环回暖。</p>
+          </div>
+
+          <div class="stage-bottom-actions">
+            <button class="btn btn-secondary" id="btn-skip-warmup">我已暖和，直接进入下一步 →</button>
+          </div>
+        </section>
+
+        <!-- STAGE 2: Fun Wake-up Quiz (2 correct answers) -->
+        <section class="wake-stage" id="wake-stage-2">
+          <div class="stage-header-block">
+            <span class="stage-badge">第 2 步 · 大脑开机</span>
+            <h2>答对 2 道趣味题，防止闭眼睡回笼觉</h2>
+            <div class="quiz-progress-bar">
+              <span class="quiz-pill" id="quiz-pill-1">第 1 题</span>
+              <span class="quiz-pill" id="quiz-pill-2">第 2 题</span>
+            </div>
+          </div>
+
+          <div class="quiz-card" id="quiz-card">
+            <div class="quiz-type-tag" id="quiz-type-tag">趣味脑力</div>
+            <div class="quiz-prompt" id="quiz-prompt">加载题目中...</div>
+            <div class="quiz-visual" id="quiz-visual"></div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback"></p>
+          </div>
+        </section>
+
+        <!-- STAGE 3: Off-Bed Photo Check-in -->
+        <section class="wake-stage" id="wake-stage-3">
+          <div class="stage-header-block">
+            <span class="stage-badge">第 3 步 · 离开被窝验证</span>
+            <h2>下床拍一张晨间留念照！</h2>
+            <p class="mission-banner">
+              今日拍摄目标：<strong id="photo-mission-target">洗手台或水杯</strong>
+              <button class="link-btn" id="btn-shuffle-mission">换一个</button>
+            </p>
+          </div>
+
+          <div class="camera-stage" id="camera-stage">
+            <video id="camera-video" playsinline autoplay muted class="hidden"></video>
+            <img id="photo-preview" alt="晨间打卡照片预览" class="hidden" />
+            <div class="camera-placeholder" id="camera-placeholder">
+              <div class="camera-icon">📷</div>
+              <p>披上外套下床，拍下你离开被窝的证据</p>
+              <div class="camera-btns">
+                <button class="btn btn-primary" id="btn-open-live-camera">开启实时相机</button>
+                <label class="btn btn-secondary file-camera-label">
+                  调用手机相机拍照
+                  <input type="file" id="input-camera-file" accept="image/*" capture="environment" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="camera-controls hidden" id="live-camera-controls">
+            <button class="btn btn-sunrise btn-lg" id="btn-capture-photo">📸 咔嚓！拍下晨光</button>
+            <button class="btn btn-ghost btn-sm" id="btn-stop-camera">切换手机自带相机</button>
+          </div>
+
+          <div class="camera-controls hidden" id="preview-camera-controls">
+            <button class="btn btn-sunrise btn-lg" id="btn-confirm-photo">🔥 确认打卡 · 点燃今日暖炉</button>
+            <button class="btn btn-secondary btn-sm" id="btn-retake-photo">重拍一张</button>
+          </div>
+
+          <div class="fallback-checkin">
+            <button class="link-btn muted" id="btn-fallback-checkin">当前设备无相机？我已下床，改为誓言打卡</button>
+          </div>
+        </section>
+
+        <!-- STAGE 4: Celebration & Anti-Scroll Morning Ritual -->
+        <section class="wake-stage" id="wake-stage-4">
+          <div class="celebrate-card">
+            <div class="celebrate-flame">🔥</div>
+            <span class="stage-badge success">冬日早起胜利！</span>
+            <h2>今日暖炉已点燃</h2>
+            <p class="celebrate-stats" id="celebrate-stats">本次仅用 1分12秒 离开被窝 · 连续早起 1 天</p>
+
+            <div class="celebrate-polaroid hidden" id="celebrate-polaroid-wrap">
+              <img id="celebrate-photo" alt="今日早起拍立得" />
+            </div>
+
+            <div class="ritual-reminder-box">
+              <div class="ritual-reminder-title">现在放下手机 10 分钟，去完成你的第一件暖事：</div>
+              <div class="ritual-reminder-value" id="celebrate-ritual-text">喝一杯温热的水</div>
+            </div>
+
+            <button class="btn btn-primary btn-lg" id="btn-finish-wake">回到暖炉主页</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div class="overlay hidden" id="overlay-lightbox" role="dialog" aria-modal="true">
+      <div class="lightbox-inner">
+        <img id="lightbox-img" alt="早起拍立得大图" />
+        <div class="lightbox-meta" id="lightbox-meta"></div>
+        <div class="lightbox-actions">
+          <button class="btn btn-secondary btn-sm" id="btn-close-lightbox">关闭</button>
+          <button class="btn btn-danger-ghost btn-sm" id="btn-delete-photo">删除这张</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

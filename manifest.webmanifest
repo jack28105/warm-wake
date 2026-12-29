@@ -1,0 +1,44 @@
+{
+  "name": "暖醒 WarmWake · 冬日早起伴侣",
+  "short_name": "暖醒",
+  "description": "专为冬天设计的防熬夜、被窝热身、防刷手机离床打卡 PWA 助手",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120d0b",
+  "theme_color": "#120d0b",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "立刻开启早起破冰",
+      "short_name": "早起破冰",
+      "description": "跳过主页，直接进入 60 秒被窝热身与离床打卡",
+      "url": "./index.html?mode=wake"
+    },
+    {
+      "name": "进入床头晚安模式",
+      "short_name": "晚安添柴",
+      "description": "锁定明早闹钟，进入暗光日出床头模式",
+      "url": "./index.html?mode=bedside"
+    }
+  ]
+}
